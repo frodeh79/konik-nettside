@@ -5,15 +5,16 @@ import Base from '../../layouts/Base.astro';
 const nyheter = (await getCollection('nyheter', (n) => !n.data.utkast)).sort(
   (a, b) => b.data.dato.getTime() - a.data.dato.getTime(),
 );
+const dato = (d: Date) => d.toLocaleDateString('nb-NO', { day: '2-digit', month: '2-digit', year: 'numeric' });
 ---
 
 <Base tittel="Nyheter">
-  <h1>Nyheter</h1>
-  <ul class="rutenett">
+  <div class="sidetopp"><span class="etikett">Aktuelt</span><h1 class="sidetittel">Nyheter</h1></div>
+  <ul class="nyhetsliste">
     {nyheter.map((n) => (
-      <li class="kort">
-        <time datetime={n.data.dato.toISOString()} class="dempet">{n.data.dato.toLocaleDateString('nb-NO', { dateStyle: 'long' })}</time>
-        <h2><a href={`/nyheter/${n.id}/`}>{n.data.tittel}</a></h2>
+      <li class="nyhet">
+        <time datetime={n.data.dato.toISOString()}>{dato(n.data.dato)}</time>
+        <h2 class="h3"><a href={`/nyheter/${n.id}/`}>{n.data.tittel}</a></h2>
         <p>{n.data.ingress}</p>
       </li>
     ))}

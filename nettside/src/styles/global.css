@@ -1,39 +1,134 @@
-/* Midlertidig, nøytral stil. Erstattes når designretningen er valgt. */
+/* Designretning A2-2 «Mørk ramme». Se dokumentasjon av designvalg i docs/. */
 :root {
-  --tekst: #16181d;
-  --dempet: #5b6270;
-  --bakgrunn: #ffffff;
-  --flate: #f4f5f7;
-  --aksent: #1f4fd1;
-  --ramme-bredde: 72rem;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
+  --lys: #f3efe6;
+  --mork: #0f1a18;
+  --tekst: #141b19;
+  --dempet: #5f6864; /* min. 4.5:1 mot --lys */
+  --aksent: #8a6a35; /* bronse på lys bakgrunn, 4.5:1 mot --lys */
+  --linje: #ddd6c8;
+  --ramme-bredde: 75rem;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--sans);
+  line-height: 1.55;
   color: var(--tekst);
-  background: var(--bakgrunn);
+  background: var(--lys);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mørke partier overstyrer fargene */
+.morkt {
+  --tekst: #efe9dc;
+  --dempet: #a3ada8;
+  --aksent: #c8a96a; /* messing */
+  --linje: #26332f;
+  background: var(--mork);
+  color: var(--tekst);
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--aksent); }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { color: var(--aksent); }
+:focus-visible { outline: 2px solid var(--aksent); outline-offset: 3px; }
 
-.ramme { max-width: var(--ramme-bredde); margin: 0 auto; padding: 0 1rem; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
+h1 em, h2 em { color: var(--aksent); }
+
+.ramme { max-width: var(--ramme-bredde); margin: 0 auto; padding: 0 2rem; position: relative; }
 
 .hopp { position: absolute; left: -999px; }
-.hopp:focus { left: 1rem; top: 1rem; background: var(--bakgrunn); padding: .5rem 1rem; z-index: 10; }
+.hopp:focus { left: 1rem; top: 1rem; background: var(--lys); color: var(--tekst); padding: .5rem 1rem; z-index: 10; }
 
-.topp { border-bottom: 1px solid var(--flate); }
-.topp-innhold { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
-.logo { font-weight: 800; font-size: 1.5rem; color: var(--tekst); text-decoration: none; }
-.topp ul { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
-.topp nav a { color: var(--tekst); text-decoration: none; }
-.topp nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: .3em; }
+/* Topp */
+.topp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.6rem; }
+.logo { font-family: var(--serif); font-size: 1.9rem; text-decoration: none; letter-spacing: -0.01em; }
+.topp ul { display: flex; flex-wrap: wrap; gap: .5rem 2.1rem; list-style: none; margin: 0; padding: 0; }
+.topp nav a { text-decoration: none; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+.topp nav a[aria-current='page'] { color: var(--aksent); }
 
-main { padding-block: 2.5rem 4rem; }
+/* Helt (forsiden) */
+.helt { position: relative; isolation: isolate; padding: 8.5rem 0 7.5rem; text-align: center; }
+.helt h1 { font-size: clamp(3rem, 7vw, 6rem); line-height: .98; margin: 0 auto 2rem; max-width: 12ch; }
+.helt p { font-size: 1.125rem; color: var(--dempet); max-width: 48ch; margin: 0 auto 2.25rem; }
+.konstellasjon {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1;
+  -webkit-mask-image: radial-gradient(ellipse 40% 52% at 50% 46%, transparent 55%, #000 85%);
+  mask-image: radial-gradient(ellipse 40% 52% at 50% 46%, transparent 55%, #000 85%);
+}
+.knapp {
+  display: inline-block; text-decoration: none; padding: .9rem 1.9rem; border: 1px solid var(--aksent); color: var(--aksent);
+  letter-spacing: .1em; text-transform: uppercase; font-size: .78rem; font-weight: 500;
+}
+.knapp:hover { background: var(--aksent); color: var(--mork); }
 
-.rutenett { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); padding: 0; list-style: none; }
-.kort { background: var(--flate); border-radius: .75rem; padding: 1.25rem; }
-.kort img { border-radius: .5rem; margin-bottom: .75rem; }
+.bevis { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 3.5rem; padding: 1.4rem 0; margin: 0; list-style: none; border-top: 1px solid var(--linje); }
+.bevis li { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dempet); }
+
+/* Innhold */
+main.ramme { padding-top: 1rem; padding-bottom: 7rem; }
+section { padding-top: 6.5rem; }
+.seksjonstopp { text-align: center; margin-bottom: 2.5rem; }
+.etikett { display: block; color: var(--aksent); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: .6rem; }
+.seksjonstopp h2, .sidetittel { font-size: clamp(2.4rem, 5vw, 3.75rem); margin: 0; }
+.sidetopp { padding: 4.5rem 0 1.5rem; text-align: center; }
+.sidetopp p { color: var(--dempet); max-width: 52ch; margin: 1.25rem auto 0; font-size: 1.1rem; }
+
+.tjenesteliste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+.tjenesteliste li { display: grid; grid-template-columns: 3.5rem 1fr 2rem; gap: .5rem 1.5rem; align-items: baseline; padding: 1.75rem 0; border-top: 1px solid var(--linje); }
+.tjenesteliste .nr { color: var(--aksent); font-size: .75rem; letter-spacing: .12em; }
+.tjenesteliste h3 { margin: 0; font-size: 2.1rem; }
+.tjenesteliste h3 a { text-decoration: none; }
+.tjenesteliste p { grid-column: 2; margin: 0; color: var(--dempet); }
+.tjenesteliste .pil { grid-column: 3; grid-row: 1; justify-self: end; color: var(--aksent); }
+
+.rutenett { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); padding: 0; margin: 0; list-style: none; }
+
+.person img { aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1); border: 1px solid var(--linje); background: #e6e1d6; }
+.person h3 { margin: 1rem 0 .15rem; font-size: 1.5rem; }
+.person p { margin: 0; color: var(--dempet); font-size: .92rem; }
+.person .kontakt { margin-top: .6rem; font-size: .92rem; }
+.person .bio { margin-top: .75rem; color: var(--tekst); font-size: .98rem; }
+
+.nyhetsliste { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); list-style: none; padding: 0; margin: 0; }
+.nyhet { padding-top: 1.1rem; border-top: 1px solid var(--aksent); }
+.nyhet time { color: var(--aksent); font-size: .75rem; letter-spacing: .12em; }
+.nyhet h3 { margin: .6rem 0 .4rem; font-size: 1.75rem; line-height: 1.1; }
+.nyhet h3 a { text-decoration: none; }
+.nyhet p { margin: 0; color: var(--dempet); }
+
+.tekst { max-width: 44rem; margin: 0 auto; font-size: 1.08rem; }
+.tekst h2 { font-size: 2rem; margin-top: 2.5rem; }
 .dempet { color: var(--dempet); }
 
-.bunn { background: var(--flate); padding-block: 1.5rem; font-size: .9rem; }
+/* Bunn */
+.bunn { padding-block: 3.5rem; font-size: .88rem; }
+.bunn-innhold { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; color: var(--dempet); }
+
+@media (max-width: 45rem) {
+  .ramme { padding: 0 1.25rem; }
+  .topp ul { gap: .5rem 1.25rem; }
+  .helt { padding: 4.5rem 0 4rem; }
+  .bevis { justify-content: flex-start; gap: .6rem 1.5rem; }
+  .tjenesteliste { grid-template-columns: 1fr; }
+  .tjenesteliste li { grid-template-columns: 2.5rem 1fr; }
+  .tjenesteliste .pil { display: none; }
+  section { padding-top: 4.5rem; }
+}
+.nyhetsliste .h3 { margin: .6rem 0 .4rem; font-size: 1.75rem; line-height: 1.1; }
+.nyhetsliste .h3 a { text-decoration: none; }
+
+/* Tjenestesiden */
+.tjeneste { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem 5rem; padding-top: 3.5rem; margin-top: 3.5rem; border-top: 1px solid var(--linje); }
+.tjeneste h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1.25rem; }
+.tjeneste .ingress { font-size: 1.2rem; color: var(--tekst); }
+.tjeneste p { color: var(--dempet); max-width: 60ch; }
+.tjeneste aside .etikett { margin-bottom: 1rem; }
+.kontaktperson { display: grid; grid-template-columns: 5rem 1fr; gap: 1.25rem; align-items: start; padding-bottom: 1.25rem; }
+.kontaktperson img { aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1); border: 1px solid var(--linje); }
+.kontaktperson h4 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; margin: 0 0 .2rem; }
+.kontaktperson p { margin: 0 0 .4rem; font-size: .92rem; color: var(--dempet); }
+@media (max-width: 45rem) {
+  .tjeneste { grid-template-columns: 1fr; }
+}

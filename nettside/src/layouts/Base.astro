@@ -1,5 +1,9 @@
 ---
-// Felles ramme for alle sider. Ingen JavaScript sendes til nettleseren.
+// Felles ramme for alle sider (designretning A2-2 «Mørk ramme»): mørk topp og bunn, lyst innhold.
+// Ingen JavaScript sendes til nettleseren. Fontene hostes selv (CSP: font-src 'self').
+import '@fontsource/playfair-display/latin-400.css';
+import '@fontsource/playfair-display/latin-400-italic.css';
+import '@fontsource-variable/inter-tight/wght.css';
 import '../styles/global.css';
 
 interface Props {
@@ -28,30 +32,35 @@ const aktiv = (href: string) => Astro.url.pathname.startsWith(href);
     <meta name="description" content={beskrivelse} />
     <link rel="canonical" href={kanonisk} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f1a18" />
     <meta property="og:title" content={fullTittel} />
     <meta property="og:description" content={beskrivelse} />
     <meta property="og:locale" content="nb_NO" />
   </head>
   <body>
     <a class="hopp" href="#innhold">Hopp til innholdet</a>
-    <header class="topp">
-      <div class="ramme topp-innhold">
-        <a href="/" class="logo" aria-label="Konik – til forsiden">Konik</a>
-        <nav aria-label="Hovedmeny">
-          <ul>
-            {meny.map((m) => (
-              <li><a href={m.href} aria-current={aktiv(m.href) ? 'page' : undefined}>{m.tekst}</a></li>
-            ))}
-          </ul>
-        </nav>
+    <div class="band morkt">
+      <div class="ramme">
+        <header class="topp">
+          <a href="/" class="logo" aria-label="Konik – til forsiden">Konik</a>
+          <nav aria-label="Hovedmeny">
+            <ul>
+              {meny.map((m) => (
+                <li><a href={m.href} aria-current={aktiv(m.href) ? 'page' : undefined}>{m.tekst}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </header>
+        <slot name="helt" />
       </div>
-    </header>
+    </div>
     <main id="innhold" class="ramme">
       <slot />
     </main>
-    <footer class="bunn">
-      <div class="ramme">
-        <p>© {new Date().getFullYear()} Konik AS · <a href="/personvern/">Personvern</a></p>
+    <footer class="band morkt bunn">
+      <div class="ramme bunn-innhold">
+        <span>© {new Date().getFullYear()} Konik AS</span>
+        <span>Oslo · Trondheim · <a href="/personvern/">Personvern</a></span>
       </div>
     </footer>
   </body>

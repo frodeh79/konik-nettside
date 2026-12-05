@@ -13,10 +13,12 @@ const { Content } = await render(n);
 
 <Base tittel={n.data.tittel} beskrivelse={n.data.ingress}>
   <article>
-    <time datetime={n.data.dato.toISOString()} class="dempet">{n.data.dato.toLocaleDateString('nb-NO', { dateStyle: 'long' })}</time>
-    <h1>{n.data.tittel}</h1>
-    <p><strong>{n.data.ingress}</strong></p>
+    <div class="sidetopp">
+      <time class="etikett" datetime={n.data.dato.toISOString()}>{n.data.dato.toLocaleDateString('nb-NO', { dateStyle: 'long' })}</time>
+      <h1 class="sidetittel">{n.data.tittel}</h1>
+      <p>{n.data.ingress}</p>
+    </div>
     {n.data.bilde && <Image src={n.data.bilde} alt={n.data.bildetekst ?? ''} width={1200} />}
-    <Content />
+    <div class="tekst"><Content /></div>
   </article>
 </Base>

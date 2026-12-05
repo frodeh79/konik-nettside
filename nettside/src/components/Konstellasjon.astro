@@ -1,0 +1,24 @@
+---
+// Dekorativt teknologimotiv: et punktgitter der noen punkter er koblet sammen (integrasjon).
+// Ren SVG med presentasjonsattributter, så den fungerer med streng CSP (ingen inline-stiler).
+const bredde = 1200;
+const hoyde = 640;
+const prikker: [number, number][] = [];
+for (let y = 20; y <= hoyde - 20; y += 32) for (let x = 20; x <= bredde - 20; x += 32) prikker.push([x, y]);
+const noder: [number, number][] = [
+  [148, 116], [276, 52], [340, 212], [214, 340], [1004, 148], [1068, 308], [940, 420], [1100, 520],
+];
+const kanter: [number, number][] = [[0, 1], [1, 2], [0, 2], [2, 3], [4, 5], [5, 6], [5, 7], [6, 7]];
+---
+
+<svg class="konstellasjon" viewBox={`0 0 ${bredde} ${hoyde}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g fill="#1f2c28">
+    {prikker.map(([x, y]) => <circle cx={x} cy={y} r="1" />)}
+  </g>
+  <g stroke="#3a4a44" stroke-width="0.9">
+    {kanter.map(([a, b]) => <line x1={noder[a][0]} y1={noder[a][1]} x2={noder[b][0]} y2={noder[b][1]} />)}
+  </g>
+  <g fill="#c8a96a">
+    {noder.map(([x, y], i) => <circle cx={x} cy={y} r={i === 2 || i === 5 ? 4.5 : 3} />)}
+  </g>
+</svg>
