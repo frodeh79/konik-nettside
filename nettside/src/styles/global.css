@@ -3,8 +3,8 @@
   --lys: #f3efe6;
   --mork: #0f1a18;
   --tekst: #141b19;
-  --dempet: #5f6864; /* min. 4.5:1 mot --lys */
-  --aksent: #8a6a35; /* bronse på lys bakgrunn, 4.5:1 mot --lys */
+  --dempet: #5f6864; /* 5.01:1 mot --lys */
+  --aksent: #836431; /* bronse på lys bakgrunn, 4.78:1 mot --lys (WCAG AA) */
   --linje: #ddd6c8;
   --ramme-bredde: 75rem;
   --serif: 'Playfair Display', Georgia, serif;
@@ -19,8 +19,8 @@
 /* Mørke partier overstyrer fargene */
 .morkt {
   --tekst: #efe9dc;
-  --dempet: #a3ada8;
-  --aksent: #c8a96a; /* messing */
+  --dempet: #a3ada8; /* 7.70:1 mot --mork */
+  --aksent: #c8a96a; /* messing, 7.91:1 mot --mork */
   --linje: #26332f;
   background: var(--mork);
   color: var(--tekst);
