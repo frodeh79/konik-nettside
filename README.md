@@ -13,6 +13,11 @@ Repoet er offentlig, men **personopplysninger og rettighetsbeskyttede bilder lig
 | Konsulenter (kontaktinfo, bilder), kundelogoer, interne dokumenter | Privat repo `konik-innhold`, sjekkes ut til `nettside/innhold/` (ignorert av git) |
 | Fiktive eksempelpersoner for utvikling og PR-er | `nettside/eksempelinnhold/` |
 
+**Personvernsjekk:** `.githooks/pre-commit` stopper commits med e-postadresser, telefonnumre, portretter eller private
+mapper *før* de blir offentlige (aktiveres automatisk av `npm install` i `nettside/`, ellers:
+`git config core.hooksPath .githooks`). Den samme sjekken kjøres i CI. Loggene i GitHub Actions er offentlige, så
+publiseringen skriver ikke ut filnavn eller innhold, og loggene slettes etter 7 dager.
+
 Workflowen *Publiser* henter det private innholdet med en skrivebeskyttet deploy key, kontrollerer bildene
 (ingen metadata, ikke for store), bygger og publiserer til Cloudflare Pages.
 

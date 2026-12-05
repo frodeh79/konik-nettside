@@ -69,13 +69,23 @@ jobs:
       - if: env.HAR_NOKKEL == 'true'
         run: npm ci --ignore-scripts
 
+      # Loggene i et offentlig repo er offentlige. Bygget med privat innhold skriver derfor ikke ut
+      # filnavn eller innhold. Ved feil: kjør bygget lokalt med innhold/ for detaljer.
       - name: Kontroller bilder (metadata og størrelse)
         if: env.HAR_NOKKEL == 'true'
-        run: npm run sjekk-bilder
+        run: npm run -s sjekk-bilder
+        env:
+          ANONYM_LOGG: '1'
 
       - name: Bygg med privat innhold
         if: env.HAR_NOKKEL == 'true'
-        run: npx astro build
+        run: |
+          if npx astro build > /tmp/bygg.log 2>&1; then
+            echo "Bygget er ferdig: $(find dist -name '*.html' | wc -l) sider."
+          else
+            echo "::error::Bygget feilet. Detaljer vises ikke her fordi loggen er offentlig og kan inneholde personopplysninger. Kjør «npm run sjekk» lokalt med innhold/ for å se feilen."
+            exit 1
+          fi
         env:
           KREV_PRIVAT_INNHOLD: '1'
 
@@ -86,5 +96,6 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: '4.171.0'
+          quiet: true
           workingDirectory: nettside
           command: pages deploy dist --project-name=konik-nettside --branch=${{ github.head_ref || github.ref_name }}

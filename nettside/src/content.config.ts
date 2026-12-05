@@ -22,7 +22,7 @@ const harPrivatInnhold = existsSync('./innhold/konsulenter') && readdirSync('./i
 const innholdsrot = process.env.KONIK_INNHOLD ?? (produksjon || harPrivatInnhold ? './innhold' : './eksempelinnhold');
 console.info(`[innhold] Konsulenter hentes fra ${innholdsrot}/konsulenter`);
 
-const telefon = z.string().regex(/^\+47 \d{3} \d{2} \d{3}$/, 'Telefon skrives som «+47 123 45 678»');
+const telefon = z.string().regex(/^\+47 \d{3} \d{2} \d{3}$/, 'Telefon skrives som «+47 000 00 000» (3-2-3 siffer)');
 
 /** Én fil per konsulent: <innholdsrot>/konsulenter/<id>.yaml (+ bilde). Eneste kilde til kontaktinfo om personen. */
 const konsulenter = defineCollection({
