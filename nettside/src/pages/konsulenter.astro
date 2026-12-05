@@ -8,7 +8,11 @@ const konsulenter = (await getCollection('konsulenter')).sort((a, b) => a.data.s
 
 <Base tittel="Konsulenter" beskrivelse="Møt konsulentene i Konik.">
   <div class="sidetopp"><span class="etikett">Konsulenter</span><h1 class="sidetittel">Folkene</h1></div>
-  <ul class="rutenett">
-    {konsulenter.map((k) => <li><Konsulentkort konsulent={k} /></li>)}
-  </ul>
+  {konsulenter.length > 0 ? (
+    <ul class="rutenett">
+      {konsulenter.map((k) => <li><Konsulentkort konsulent={k} /></li>)}
+    </ul>
+  ) : (
+    <p class="tekst dempet">Presentasjonen av konsulentene kommer snart.</p>
+  )}
 </Base>

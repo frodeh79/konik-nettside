@@ -1,0 +1,90 @@
+# Bygger nettsiden med PRIVAT innhold (frodeh79/konik-innhold) og publiserer til Cloudflare Pages.
+# - main            -> produksjon
+# - PR fra egen gren -> forhåndsvisning (egen URL per gren)
+# - Dependabot og forks får ikke hemmeligheter og hoppes over (CI bygger dem med eksempeldata).
+#
+# Hemmeligheter (Settings → Secrets → Actions):
+#   INNHOLD_DEPLOY_KEY     privat SSH-nøkkel; tilhørende offentlig nøkkel er en skrivebeskyttet deploy key på konik-innhold
+#   CLOUDFLARE_API_TOKEN   API-token med kun «Cloudflare Pages: Edit»
+#   CLOUDFLARE_ACCOUNT_ID  konto-ID i Cloudflare
+name: Publiser
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  repository_dispatch:
+    types: [innhold-oppdatert] # sendes fra konik-innhold når innholdet endres
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publiser-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  publiser:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ github.event_name == 'pull_request' && 'forhandsvisning' || 'produksjon' }}
+    env:
+      HAR_NOKKEL: ${{ secrets.INNHOLD_DEPLOY_KEY != '' }}
+      HAR_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    defaults:
+      run:
+        working-directory: nettside
+    steps:
+      - name: Mangler oppsett?
+        working-directory: .
+        run: |
+          if [ "$HAR_NOKKEL" != "true" ]; then echo "::notice::INNHOLD_DEPLOY_KEY mangler: kan ikke hente privat innhold. Hopper over bygg og publisering."; fi
+          if [ "$HAR_CLOUDFLARE" != "true" ]; then echo "::notice::CLOUDFLARE_API_TOKEN mangler: bygger, men publiserer ikke."; fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAR_NOKKEL == 'true'
+        with:
+          persist-credentials: false
+
+      - name: Hent privat innhold
+        if: env.HAR_NOKKEL == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: frodeh79/konik-innhold
+          path: nettside/innhold
+          ssh-key: ${{ secrets.INNHOLD_DEPLOY_KEY }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.HAR_NOKKEL == 'true'
+        with:
+          node-version-file: nettside/.nvmrc
+          cache: npm
+          cache-dependency-path: nettside/package-lock.json
+
+      - if: env.HAR_NOKKEL == 'true'
+        run: npm ci --ignore-scripts
+
+      - name: Kontroller bilder (metadata og størrelse)
+        if: env.HAR_NOKKEL == 'true'
+        run: npm run sjekk-bilder
+
+      - name: Bygg med privat innhold
+        if: env.HAR_NOKKEL == 'true'
+        run: npx astro build
+        env:
+          KREV_PRIVAT_INNHOLD: '1'
+
+      - name: Publiser til Cloudflare Pages
+        if: env.HAR_NOKKEL == 'true' && env.HAR_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.171.0'
+          workingDirectory: nettside
+          command: pages deploy dist --project-name=konik-nettside --branch=${{ github.head_ref || github.ref_name }}

@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Privat innhold (klone av frodeh79/konik-innhold). Skal ALDRI inn i dette offentlige repoet.
+innhold/
