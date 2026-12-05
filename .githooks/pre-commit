@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stopper commit av personopplysninger og private filer i det offentlige repoet (se personvernsjekk.mjs).
+exec node "$(git rev-parse --show-toplevel)/.githooks/personvernsjekk.mjs"

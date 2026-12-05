@@ -1,6 +1,7 @@
 // Kontroll og rensing av bilder i innholdsmappene (personvern og ytelse).
 //   node scripts/bilder.mjs sjekk   -> feiler hvis et bilde har metadata (EXIF/GPS/XMP/IPTC) eller er for stort
 //   node scripts/bilder.mjs vask    -> fjerner metadata og skalerer ned for store bilder (overskriver filene)
+// ANONYM_LOGG=1 skjuler filnavn i utskriften (brukes i offentlige Actions-logger).
 // Mapper som sjekkes: eksempelinnhold/, innhold/ (privat), src/content/, src/assets/, public/
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
@@ -49,7 +50,8 @@ for (const fil of bilder) {
 
   if (modus === 'sjekk') {
     feil++;
-    console.error(`✗ ${fil}: ${problemer.join(', ')}`);
+    // I offentlige logger (ANONYM_LOGG=1) vises ikke filnavn, som ofte er personnavn.
+    console.error(process.env.ANONYM_LOGG === '1' ? `✗ bilde nr. ${feil}: ${problemer.join(', ')}` : `✗ ${fil}: ${problemer.join(', ')}`);
   } else {
     // Roter etter EXIF-orientering før metadata fjernes, skaler ned og lagre uten metadata.
     let bilde = sharp(readFileSync(fil)).rotate().resize({ width: MAKS_PIKSLER, height: MAKS_PIKSLER, fit: 'inside', withoutEnlargement: true });
