@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const nyheter = await getCollection('nyheter', (n) => !n.data.utkast);
+  return nyheter.map((n) => ({ params: { id: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = await render(n);
+---
+
+<Base tittel={n.data.tittel} beskrivelse={n.data.ingress}>
+  <article>
+    <time datetime={n.data.dato.toISOString()} class="dempet">{n.data.dato.toLocaleDateString('nb-NO', { dateStyle: 'long' })}</time>
+    <h1>{n.data.tittel}</h1>
+    <p><strong>{n.data.ingress}</strong></p>
+    {n.data.bilde && <Image src={n.data.bilde} alt={n.data.bildetekst ?? ''} width={1200} />}
+    <Content />
+  </article>
+</Base>

@@ -1,0 +1,58 @@
+---
+// Felles ramme for alle sider. Ingen JavaScript sendes til nettleseren.
+import '../styles/global.css';
+
+interface Props {
+  tittel: string;
+  beskrivelse?: string;
+}
+const { tittel, beskrivelse = 'Konik AS er et IT-konsulentselskap i Oslo og Trondheim.' } = Astro.props;
+const fullTittel = tittel === 'Konik' ? 'Konik AS' : `${tittel} – Konik AS`;
+const kanonisk = new URL(Astro.url.pathname, Astro.site);
+
+const meny = [
+  { href: '/tjenester/', tekst: 'Tjenester' },
+  { href: '/konsulenter/', tekst: 'Konsulenter' },
+  { href: '/nyheter/', tekst: 'Nyheter' },
+  { href: '/kontakt/', tekst: 'Kontakt' },
+];
+const aktiv = (href: string) => Astro.url.pathname.startsWith(href);
+---
+
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTittel}</title>
+    <meta name="description" content={beskrivelse} />
+    <link rel="canonical" href={kanonisk} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={fullTittel} />
+    <meta property="og:description" content={beskrivelse} />
+    <meta property="og:locale" content="nb_NO" />
+  </head>
+  <body>
+    <a class="hopp" href="#innhold">Hopp til innholdet</a>
+    <header class="topp">
+      <div class="ramme topp-innhold">
+        <a href="/" class="logo" aria-label="Konik – til forsiden">Konik</a>
+        <nav aria-label="Hovedmeny">
+          <ul>
+            {meny.map((m) => (
+              <li><a href={m.href} aria-current={aktiv(m.href) ? 'page' : undefined}>{m.tekst}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="innhold" class="ramme">
+      <slot />
+    </main>
+    <footer class="bunn">
+      <div class="ramme">
+        <p>© {new Date().getFullYear()} Konik AS · <a href="/personvern/">Personvern</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

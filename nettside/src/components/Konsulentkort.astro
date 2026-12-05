@@ -1,0 +1,27 @@
+---
+// Viser én konsulent. Kontaktinfo hentes alltid herfra, så den er lik på alle sider.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  konsulent: CollectionEntry<'konsulenter'>;
+  /** Kort variant uten bio (brukes på tjenestesiden). */
+  kort?: boolean;
+}
+const { konsulent, kort = false } = Astro.props;
+const k = konsulent.data;
+const tlf = k.telefon.replaceAll(' ', '');
+---
+
+<article class="kort">
+  <Image src={k.bilde} alt={k.bildetekst} width={400} height={400} />
+  <h3>{k.navn}</h3>
+  <p class="dempet">{k.rolle} · {k.sted}</p>
+  {!kort && <p>{k.bio}</p>}
+  {!kort && k.sertifiseringer.length > 0 && <p class="dempet">Sertifiseringer: {k.sertifiseringer.join(', ')}</p>}
+  <p>
+    <a href={`mailto:${k.epost}`}>{k.epost}</a><br />
+    <a href={`tel:${tlf}`}>{k.telefon}</a>
+    {k.linkedin && <><br /><a href={k.linkedin} rel="noopener noreferrer">LinkedIn</a></>}
+  </p>
+</article>

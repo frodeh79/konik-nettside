@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Konsulentkort from '../components/Konsulentkort.astro';
+
+const tjenester = (await getCollection('tjenester')).sort((a, b) => a.data.sortering - b.data.sortering);
+const konsulenter = await getCollection('konsulenter');
+const innhold = await Promise.all(tjenester.map(async (t) => ({ t, Innhold: (await render(t)).Content })));
+---
+
+<Base tittel="Tjenester">
+  <h1>Tjenester</h1>
+  {innhold.map(({ t, Innhold }) => (
+    <section id={t.id}>
+      <h2>{t.data.tittel}</h2>
+      <p><strong>{t.data.ingress}</strong></p>
+      <Innhold />
+      <h3>Ta kontakt</h3>
+      <ul class="rutenett">
+        {konsulenter
+          .filter((k) => k.data.fagomrader.includes(t.id as never))
+          .sort((a, b) => a.data.sortering - b.data.sortering)
+          .map((k) => <li><Konsulentkort konsulent={k} kort /></li>)}
+      </ul>
+    </section>
+  ))}
+</Base>

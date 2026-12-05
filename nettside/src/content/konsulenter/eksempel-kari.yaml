@@ -1,0 +1,15 @@
+# EKSEMPELDATA – fiktiv person. Erstattes med ekte konsulenter når samtykke er innhentet.
+navn: Kari Eksempel
+rolle: Prosjektleder
+sted: Oslo
+bilde: ../../assets/konsulenter/eksempel-kari.jpg
+bildetekst: Portrett av Kari Eksempel
+epost: kari.eksempel@example.com
+telefon: "+47 000 00 002"
+fagomrader: [prosjektledelse, radgivning]
+bio: >
+  Kari leder komplekse prosjekter i offentlig sektor, og er opptatt av at endringer
+  faktisk tas i bruk.
+sertifiseringer: [PRINCE2]
+sortering: 20
+samtykke: 2026-12-05
