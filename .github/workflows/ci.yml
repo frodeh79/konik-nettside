@@ -39,7 +39,7 @@ jobs:
         run: npx astro build
       - name: Ingen inline-skript eller -stiler (kreves av CSP)
         run: |
-          if grep -rlP '<script(?![^>]*src=)|<style|\sstyle="' dist --include='*.html'; then
+          if grep -rlP '<script(?![^>]*\bsrc=)|<style|\sstyle="' dist --include='*.html'; then
             echo "::error::Inline-kode funnet. Flytt den til egne filer, ellers blokkeres den av CSP."; exit 1
           fi
 
