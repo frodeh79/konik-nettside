@@ -1,15 +1,32 @@
-// Innholdsmodell for nettsiden. Alt innhold ligger som filer i src/content/ og valideres mot skjemaene under.
+// Innholdsmodell for nettsiden. Innhold ligger som filer og valideres mot skjemaene under.
 // Bygget feiler hvis et felt mangler eller har feil format, så feil når aldri produksjon.
-// De samme skjemaene kan senere brukes av et git-basert redigeringsgrensesnitt (se docs/arkitekturforslag.md).
+// De samme skjemaene kan senere brukes av et git-basert redigeringsgrensesnitt.
+//
+// Delt løsning (personvern og opphavsrett):
+// - Offentlig innhold (tjenester, nyheter) ligger i src/content/ i dette repoet.
+// - Personopplysninger og rettighetsbeskyttede bilder (konsulenter) ligger i det PRIVATE repoet
+//   frodeh79/konik-innhold, som sjekkes ut til nettside/innhold/ (ignorert av git).
+// - Uten privat innhold brukes fiktive eksempler fra eksempelinnhold/ (f.eks. i PR-er fra Dependabot).
+// - KONIK_INNHOLD kan peke til en annen mappe. Produksjonsbygget setter KREV_PRIVAT_INNHOLD=1.
+import { existsSync, readdirSync } from 'node:fs';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const produksjon = process.env.KREV_PRIVAT_INNHOLD === '1';
+if (produksjon && !existsSync('./innhold/konsulenter')) {
+  throw new Error('Produksjonsbygg uten privat innhold: nettside/innhold/ mangler. Avbryter, så eksempeldata aldri publiseres.');
+}
+// Lokalt og i PR-er: bruk privat innhold hvis det finnes konsulenter der, ellers eksemplene.
+const harPrivatInnhold = existsSync('./innhold/konsulenter') && readdirSync('./innhold/konsulenter').some((f) => f.endsWith('.yaml'));
+const innholdsrot = process.env.KONIK_INNHOLD ?? (produksjon || harPrivatInnhold ? './innhold' : './eksempelinnhold');
+console.info(`[innhold] Konsulenter hentes fra ${innholdsrot}/konsulenter`);
+
 const telefon = z.string().regex(/^\+47 \d{3} \d{2} \d{3}$/, 'Telefon skrives som «+47 123 45 678»');
 
-/** Én fil per konsulent: src/content/konsulenter/<id>.yaml. Eneste kilde til kontaktinfo om personen. */
+/** Én fil per konsulent: <innholdsrot>/konsulenter/<id>.yaml (+ bilde). Eneste kilde til kontaktinfo om personen. */
 const konsulenter = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './src/content/konsulenter' }),
+  loader: glob({ pattern: '*.yaml', base: `${innholdsrot}/konsulenter` }),
   schema: ({ image }) =>
     z.object({
       navn: z.string(),

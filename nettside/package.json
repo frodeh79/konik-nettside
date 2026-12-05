@@ -10,8 +10,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "sjekk": "astro check && astro build",
-    "astro": "astro"
+    "sjekk": "node scripts/bilder.mjs sjekk && astro check && astro build",
+    "astro": "astro",
+    "sjekk-bilder": "node scripts/bilder.mjs sjekk",
+    "vask-bilder": "node scripts/bilder.mjs vask"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.0",
@@ -20,6 +22,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.4",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   }
 }

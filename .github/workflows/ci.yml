@@ -33,6 +33,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Sårbarhetssjekk av avhengigheter
         run: npm audit --audit-level=high
+      - name: Kontroller bilder (metadata og størrelse)
+        run: npm run sjekk-bilder
       - name: Typesjekk og innholdsvalidering
         run: npx astro check
       - name: Bygg

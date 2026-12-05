@@ -2,7 +2,7 @@
 navn: Kari Eksempel
 rolle: Prosjektleder
 sted: Oslo
-bilde: ../../assets/konsulenter/eksempel-kari.jpg
+bilde: ./eksempel-kari.jpg
 bildetekst: Portrett av Kari Eksempel
 epost: kari.eksempel@example.com
 telefon: "+47 000 00 002"
