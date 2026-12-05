@@ -1,35 +1,62 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Konstellasjon from '../components/Konstellasjon.astro';
+import Konsulentkort from '../components/Konsulentkort.astro';
 
 const tjenester = (await getCollection('tjenester')).sort((a, b) => a.data.sortering - b.data.sortering);
+const konsulenter = (await getCollection('konsulenter')).sort((a, b) => a.data.sortering - b.data.sortering).slice(0, 4);
 const nyheter = (await getCollection('nyheter', (n) => !n.data.utkast))
   .sort((a, b) => b.data.dato.getTime() - a.data.dato.getTime())
   .slice(0, 3);
+const bevis = ['ISO 9001-sertifisert', 'Miljøfyrtårn', 'Kunder i helse, transport og energi', 'Oslo · Trondheim'];
+const dato = (d: Date) => d.toLocaleDateString('nb-NO', { day: '2-digit', month: '2-digit', year: 'numeric' });
 ---
 
 <Base tittel="Konik">
-  <h1>Integrasjon for et smartere og enklere Norge</h1>
-  <p class="dempet">Plassholdertekst for forsiden.</p>
+  <Fragment slot="helt">
+    <div class="helt">
+      <Konstellasjon />
+      <h1>Integrasjon for et <em>smartere</em> og enklere Norge</h1>
+      <p>Konik er et IT-konsulentselskap i Oslo og Trondheim. Vi hjelper virksomheter med rådgivning, ledelse, arkitektur og integrasjon.</p>
+      <a class="knapp" href="/konsulenter/">Møt konsulentene</a>
+    </div>
+    <ul class="bevis" aria-label="Kort om Konik">
+      {bevis.map((b) => <li>{b}</li>)}
+    </ul>
+  </Fragment>
 
-  <h2>Tjenester</h2>
-  <ul class="rutenett">
-    {tjenester.map((t) => (
-      <li class="kort">
-        <h3><a href={`/tjenester/#${t.id}`}>{t.data.tittel}</a></h3>
-        <p>{t.data.ingress}</p>
-      </li>
-    ))}
-  </ul>
+  <section aria-labelledby="tjenester">
+    <div class="seksjonstopp"><span class="etikett">Tjenester</span><h2 id="tjenester">Dette jobber vi med</h2></div>
+    <ul class="tjenesteliste">
+      {tjenester.map((t, i) => (
+        <li>
+          <span class="nr">{String(i + 1).padStart(2, '0')}</span>
+          <h3><a href={`/tjenester/#${t.id}`}>{t.data.tittel}</a></h3>
+          <p>{t.data.ingress}</p>
+          <span class="pil" aria-hidden="true">→</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-  <h2>Nyheter</h2>
-  <ul class="rutenett">
-    {nyheter.map((n) => (
-      <li class="kort">
-        <time datetime={n.data.dato.toISOString()} class="dempet">{n.data.dato.toLocaleDateString('nb-NO', { dateStyle: 'long' })}</time>
-        <h3><a href={`/nyheter/${n.id}/`}>{n.data.tittel}</a></h3>
-        <p>{n.data.ingress}</p>
-      </li>
-    ))}
-  </ul>
+  <section aria-labelledby="folkene">
+    <div class="seksjonstopp"><span class="etikett">Konsulenter</span><h2 id="folkene">Folkene</h2></div>
+    <ul class="rutenett">
+      {konsulenter.map((k) => <li><Konsulentkort konsulent={k} variant="kort" /></li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="nyheter">
+    <div class="seksjonstopp"><span class="etikett">Aktuelt</span><h2 id="nyheter">Nyheter</h2></div>
+    <ul class="nyhetsliste">
+      {nyheter.map((n) => (
+        <li class="nyhet">
+          <time datetime={n.data.dato.toISOString()}>{dato(n.data.dato)}</time>
+          <h3><a href={`/nyheter/${n.id}/`}>{n.data.tittel}</a></h3>
+          <p>{n.data.ingress}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>

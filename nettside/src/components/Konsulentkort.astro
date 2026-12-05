@@ -5,23 +5,37 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   konsulent: CollectionEntry<'konsulenter'>;
-  /** Kort variant uten bio (brukes på tjenestesiden). */
-  kort?: boolean;
+  /** full: med bio og kontaktinfo · kort: bilde, navn og rolle · kontakt: kompakt med kontaktinfo */
+  variant?: 'full' | 'kort' | 'kontakt';
 }
-const { konsulent, kort = false } = Astro.props;
+const { konsulent, variant = 'full' } = Astro.props;
 const k = konsulent.data;
 const tlf = k.telefon.replaceAll(' ', '');
 ---
 
-<article class="kort">
-  <Image src={k.bilde} alt={k.bildetekst} width={400} height={400} />
-  <h3>{k.navn}</h3>
-  <p class="dempet">{k.rolle} · {k.sted}</p>
-  {!kort && <p>{k.bio}</p>}
-  {!kort && k.sertifiseringer.length > 0 && <p class="dempet">Sertifiseringer: {k.sertifiseringer.join(', ')}</p>}
-  <p>
-    <a href={`mailto:${k.epost}`}>{k.epost}</a><br />
-    <a href={`tel:${tlf}`}>{k.telefon}</a>
-    {k.linkedin && <><br /><a href={k.linkedin} rel="noopener noreferrer">LinkedIn</a></>}
-  </p>
-</article>
+{variant === 'kontakt' ? (
+  <article class="kontaktperson">
+    <Image src={k.bilde} alt={k.bildetekst} width={160} height={200} />
+    <div>
+      <h4>{k.navn}</h4>
+      <p>{k.rolle} · {k.sted}</p>
+      <p><a href={`mailto:${k.epost}`}>{k.epost}</a><br /><a href={`tel:${tlf}`}>{k.telefon}</a></p>
+    </div>
+  </article>
+) : (
+  <article class="person">
+    <Image src={k.bilde} alt={k.bildetekst} width={480} height={600} />
+    <h3>{k.navn}</h3>
+    <p>{k.rolle}</p>
+    <p>{k.sted}</p>
+    {variant === 'full' && <p class="bio">{k.bio}</p>}
+    {variant === 'full' && k.sertifiseringer.length > 0 && <p>Sertifiseringer: {k.sertifiseringer.join(', ')}</p>}
+    {variant === 'full' && (
+      <p class="kontakt">
+        <a href={`mailto:${k.epost}`}>{k.epost}</a><br />
+        <a href={`tel:${tlf}`}>{k.telefon}</a>
+        {k.linkedin && <><br /><a href={k.linkedin} rel="noopener noreferrer">LinkedIn</a></>}
+      </p>
+    )}
+  </article>
+)}
