@@ -30,9 +30,14 @@ jobs:
           node-version-file: nettside/.nvmrc
           cache: npm
           cache-dependency-path: nettside/package-lock.json
+      - name: Personvernsjekk (ingen personopplysninger eller private filer i det offentlige repoet)
+        working-directory: .
+        run: node .githooks/personvernsjekk.mjs --alle
       - run: npm ci --ignore-scripts
       - name: Sårbarhetssjekk av avhengigheter
         run: npm audit --audit-level=high
+      - name: Kontroller bilder (metadata og størrelse)
+        run: npm run sjekk-bilder
       - name: Typesjekk og innholdsvalidering
         run: npx astro check
       - name: Bygg

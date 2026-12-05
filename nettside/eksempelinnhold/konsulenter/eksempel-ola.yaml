@@ -2,7 +2,7 @@
 navn: Ola Eksempel
 rolle: Seniorkonsulent, integrasjon
 sted: Trondheim
-bilde: ../../assets/konsulenter/eksempel-ola.jpg
+bilde: ./eksempel-ola.jpg
 bildetekst: Portrett av Ola Eksempel
 epost: ola.eksempel@example.com
 telefon: "+47 000 00 001"
