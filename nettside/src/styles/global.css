@@ -1,0 +1,39 @@
+/* Midlertidig, nøytral stil. Erstattes når designretningen er valgt. */
+:root {
+  --tekst: #16181d;
+  --dempet: #5b6270;
+  --bakgrunn: #ffffff;
+  --flate: #f4f5f7;
+  --aksent: #1f4fd1;
+  --ramme-bredde: 72rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--tekst);
+  background: var(--bakgrunn);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--aksent); }
+
+.ramme { max-width: var(--ramme-bredde); margin: 0 auto; padding: 0 1rem; }
+
+.hopp { position: absolute; left: -999px; }
+.hopp:focus { left: 1rem; top: 1rem; background: var(--bakgrunn); padding: .5rem 1rem; z-index: 10; }
+
+.topp { border-bottom: 1px solid var(--flate); }
+.topp-innhold { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.logo { font-weight: 800; font-size: 1.5rem; color: var(--tekst); text-decoration: none; }
+.topp ul { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.topp nav a { color: var(--tekst); text-decoration: none; }
+.topp nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: .3em; }
+
+main { padding-block: 2.5rem 4rem; }
+
+.rutenett { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); padding: 0; list-style: none; }
+.kort { background: var(--flate); border-radius: .75rem; padding: 1.25rem; }
+.kort img { border-radius: .5rem; margin-bottom: .75rem; }
+.dempet { color: var(--dempet); }
+
+.bunn { background: var(--flate); padding-block: 1.5rem; font-size: .9rem; }

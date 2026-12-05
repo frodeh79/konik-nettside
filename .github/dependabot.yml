@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /nettside
+    schedule: { interval: weekly, day: monday }
+    groups:
+      astro:
+        patterns: ['astro', '@astrojs/*']
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3 # ikke ta inn helt ferske versjoner (vern mot kaprede pakker)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }

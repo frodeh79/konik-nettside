@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const tjenester = (await getCollection('tjenester')).sort((a, b) => a.data.sortering - b.data.sortering);
+const nyheter = (await getCollection('nyheter', (n) => !n.data.utkast))
+  .sort((a, b) => b.data.dato.getTime() - a.data.dato.getTime())
+  .slice(0, 3);
+---
+
+<Base tittel="Konik">
+  <h1>Integrasjon for et smartere og enklere Norge</h1>
+  <p class="dempet">Plassholdertekst for forsiden.</p>
+
+  <h2>Tjenester</h2>
+  <ul class="rutenett">
+    {tjenester.map((t) => (
+      <li class="kort">
+        <h3><a href={`/tjenester/#${t.id}`}>{t.data.tittel}</a></h3>
+        <p>{t.data.ingress}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Nyheter</h2>
+  <ul class="rutenett">
+    {nyheter.map((n) => (
+      <li class="kort">
+        <time datetime={n.data.dato.toISOString()} class="dempet">{n.data.dato.toLocaleDateString('nb-NO', { dateStyle: 'long' })}</time>
+        <h3><a href={`/nyheter/${n.id}/`}>{n.data.tittel}</a></h3>
+        <p>{n.data.ingress}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,15 @@
+# EKSEMPELDATA – fiktiv person. Erstattes med ekte konsulenter når samtykke er innhentet.
+navn: Ola Eksempel
+rolle: Seniorkonsulent, integrasjon
+sted: Trondheim
+bilde: ../../assets/konsulenter/eksempel-ola.jpg
+bildetekst: Portrett av Ola Eksempel
+epost: ola.eksempel@example.com
+telefon: "+47 000 00 001"
+fagomrader: [utvikling, arkitektur]
+bio: >
+  Ola har jobbet med integrasjon i helsesektoren i mange år, og liker best oppgaver
+  der flere systemer skal snakke sammen.
+sertifiseringer: [TOGAF]
+sortering: 10
+samtykke: 2026-12-05

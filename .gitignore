@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+
+# Privat: prosjektdokumentasjon (eget repo), lokale Claude-innstillinger og -instruksjoner
+dokumentasjon/
+CLAUDE.local.md
+.claude/settings.local.json

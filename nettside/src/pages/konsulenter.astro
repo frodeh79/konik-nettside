@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Konsulentkort from '../components/Konsulentkort.astro';
+
+const konsulenter = (await getCollection('konsulenter')).sort((a, b) => a.data.sortering - b.data.sortering);
+---
+
+<Base tittel="Konsulenter" beskrivelse="Møt konsulentene i Konik.">
+  <h1>Konsulenter</h1>
+  <ul class="rutenett">
+    {konsulenter.map((k) => <li><Konsulentkort konsulent={k} /></li>)}
+  </ul>
+</Base>

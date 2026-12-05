@@ -1,0 +1,56 @@
+# Bygg, typesjekk og sårbarhetssjekk på hver PR og hver push til main.
+# Alle actions er låst til commit-SHA (Dependabot oppdaterer dem).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *' # hver natt: fanger nye sårbarheter i uendret kode
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: nettside
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: nettside/.nvmrc
+          cache: npm
+          cache-dependency-path: nettside/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: Sårbarhetssjekk av avhengigheter
+        run: npm audit --audit-level=high
+      - name: Typesjekk og innholdsvalidering
+        run: npx astro check
+      - name: Bygg
+        run: npx astro build
+      - name: Ingen inline-skript eller -stiler (kreves av CSP)
+        run: |
+          if grep -rlP '<script(?![^>]*src=)|<style|\sstyle="' dist --include='*.html'; then
+            echo "::error::Inline-kode funnet. Flytt den til egne filer, ellers blokkeres den av CSP."; exit 1
+          fi
+
+  avhengighetsgjennomgang:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: on-failure

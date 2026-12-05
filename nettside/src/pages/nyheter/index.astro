@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const nyheter = (await getCollection('nyheter', (n) => !n.data.utkast)).sort(
+  (a, b) => b.data.dato.getTime() - a.data.dato.getTime(),
+);
+---
+
+<Base tittel="Nyheter">
+  <h1>Nyheter</h1>
+  <ul class="rutenett">
+    {nyheter.map((n) => (
+      <li class="kort">
+        <time datetime={n.data.dato.toISOString()} class="dempet">{n.data.dato.toLocaleDateString('nb-NO', { dateStyle: 'long' })}</time>
+        <h2><a href={`/nyheter/${n.id}/`}>{n.data.tittel}</a></h2>
+        <p>{n.data.ingress}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
