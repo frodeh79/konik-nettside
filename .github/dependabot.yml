@@ -9,6 +9,10 @@ updates:
     open-pull-requests-limit: 10
     cooldown:
       default-days: 3 # ikke ta inn helt ferske versjoner (vern mot kaprede pakker)
+    ignore:
+      # @astrojs/check støtter bare TypeScript 5 og 6 (CI stoppet TS 7 i PR #1). Fjern når Astro støtter TS 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }
