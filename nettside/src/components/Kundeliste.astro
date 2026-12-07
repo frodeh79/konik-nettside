@@ -1,0 +1,40 @@
+---
+// Kundelogoer gruppert etter sektor. Vises ikke hvis det ikke finnes kunder (f.eks. bygg med eksempelinnhold).
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  /** Vis sektoroverskrifter (Om Konik) eller én samlet rad (forsiden). */
+  gruppert?: boolean;
+  tittel: string;
+}
+const { gruppert = false, tittel } = Astro.props;
+const kunder = (await getCollection('kunder')).sort((a, b) => a.data.sortering - b.data.sortering);
+const sektorer = ['Helse', 'Transport', 'Energi', 'Andre'] as const;
+const navn = { Helse: 'Helse', Transport: 'Transport', Energi: 'Energi', Andre: 'Andre bransjer' };
+---
+
+{kunder.length > 0 && (
+<section aria-labelledby="kunder">
+  <div class="seksjonstopp"><span class="etikett">Kunder</span><h2 id="kunder">{tittel}</h2></div>
+  {gruppert ? (
+  <div class="kundegrupper">
+    {sektorer.map((s) => {
+      const iSektor = kunder.filter((k) => k.data.sektor === s);
+      return iSektor.length > 0 && (
+        <div>
+          <h3 class="etikett">{navn[s]}</h3>
+          <ul class="logoer">
+            {iSektor.map((k) => <li class:list={[{ hoy: k.data.logo.width / k.data.logo.height < 2.2 }]}><Image src={k.data.logo} alt={k.data.navn} height={96} /></li>)}
+          </ul>
+        </div>
+      );
+    })}
+  </div>
+) : (
+  <ul class="logoer">
+    {kunder.map((k) => <li class:list={[{ hoy: k.data.logo.width / k.data.logo.height < 2.2 }]}><Image src={k.data.logo} alt={k.data.navn} height={96} /></li>)}
+  </ul>
+)}
+</section>
+)}

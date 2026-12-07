@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Konstellasjon from '../components/Konstellasjon.astro';
 import Konsulentkort from '../components/Konsulentkort.astro';
+import Kundeliste from '../components/Kundeliste.astro';
 
 const tjenester = (await getCollection('tjenester')).sort((a, b) => a.data.sortering - b.data.sortering);
 const konsulenter = (await getCollection('konsulenter')).sort((a, b) => a.data.sortering - b.data.sortering).slice(0, 4);
@@ -39,6 +40,8 @@ const dato = (d: Date) => d.toLocaleDateString('nb-NO', { day: '2-digit', month:
       ))}
     </ul>
   </section>
+
+  <Kundeliste tittel="Et utvalg kunder" />
 
   {konsulenter.length > 0 && (
     <section aria-labelledby="folkene">
