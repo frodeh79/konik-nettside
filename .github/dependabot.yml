@@ -13,6 +13,9 @@ updates:
       # @astrojs/check støtter bare TypeScript 5 og 6 (CI stoppet TS 7 i PR #1). Fjern når Astro støtter TS 7.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # Typene skal følge Node-versjonen i .nvmrc (24). Oppdateres sammen med Node, ikke alene.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }

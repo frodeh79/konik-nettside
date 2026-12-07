@@ -1,16 +1,21 @@
 # Sikkerhetsoppdateringer og patch-versjoner fra Dependabot slås sammen automatisk
 # når alle påkrevde sjekker er grønne (krever "Allow auto-merge" og beskyttet main).
+#
+# Bruker pull_request (ikke pull_request_target): GitHub sperrer pull_request_target i offentlige repoer
+# som standard, og det er heller ikke nødvendig. For Dependabot-PR-er kan GITHUB_TOKEN få skrivetilgang
+# via permissions under. PR-er fra forks får aldri skrivetilgang, og jobben hoppes over for alle andre enn Dependabot.
 name: Automatisk sammenslåing av Dependabot
 
-on: pull_request_target
+on: pull_request
 
 permissions:
   contents: read
 
 jobs:
   automerge:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
