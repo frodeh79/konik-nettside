@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+
+const verdier = [
+  { navn: 'Engasjement', tekst: 'Vi bryr oss om at kundens prosjekter lykkes, ikke bare om vår del av dem.' },
+  { navn: 'Åpenhet', tekst: 'Alle i Konik har innsyn i beslutninger og tall. Den samme åpenheten tar vi med til kundene.' },
+  { navn: 'Likeverd', tekst: 'Vi eier like store deler av selskapet og har samme vilkår.' },
+  { navn: 'Faglig integritet', tekst: 'Vi gir de rådene vi mener er riktige, også når de ikke er de enkleste å høre.' },
+];
+---
+
+<Base tittel="Om Konik" beskrivelse="Konik er et uavhengig, ansatteid IT-konsulentselskap i Oslo og Trondheim, stiftet i 2011.">
+  <div class="sidetopp"><span class="etikett">Om Konik</span><h1 class="sidetittel">Ikke størst, men <em>foretrukket</em></h1>
+    <p>Konik er et uavhengig IT-konsulentselskap i Oslo og Trondheim. Visjonen vår er å være ledende innen integrasjon for et smartere og enklere Norge.</p></div>
+
+  <div class="tekst">
+    <h2>Uavhengige rådgivere</h2>
+    <p>
+      Konik ble stiftet i 2011 av fire IT-konsulenter. Vi samarbeider ikke med produktleverandører om salg eller
+      markedsføring. Dermed er rådene våre aldri farget av kommersielle interesser.
+    </p>
+    <p>
+      Selskapet vokste raskt de første årene, og i 2015 kom vi med på Dagens Næringslivs liste over Gasellebedrifter.
+      Vi har likevel ingen mål om å bli store. Vi vokser når det gjør fagmiljøet sterkere, og nye kolleger kommer til oss
+      gjennom de ansattes egne nettverk.
+    </p>
+
+    <h2>Eid av de ansatte, likt</h2>
+    <p>
+      Alle ansatte er partnere og eier like store andeler. Ingen får mer innflytelse fordi de eier mer. Styret og daglig
+      ledelse tar de løpende beslutningene, og all informasjon om selskapet er åpen for alle ansatte. Det eneste unntaket
+      er opplysninger som er skjermet av hensyn til personvern. Alle har samme vilkår og samme faste lønn.
+    </p>
+
+    <h2>Sammen med andre</h2>
+    <p>
+      For større rammeavtaler går vi sammen med selskaper som utfyller oss. Kundene våre finnes særlig innen helse,
+      transport og energi, i både offentlig og privat sektor.
+    </p>
+  </div>
+
+  <section aria-labelledby="verdier">
+    <div class="seksjonstopp"><span class="etikett">Verdier</span><h2 id="verdier">Det vi står for</h2></div>
+    <ul class="tjenesteliste">
+      {verdier.map((v, i) => (
+        <li>
+          <span class="nr">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{v.navn}</h3>
+          <p>{v.tekst}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="kvalitet">
+    <div class="seksjonstopp"><span class="etikett">Kvalitet og miljø</span><h2 id="kvalitet">Sertifisert</h2></div>
+    <div class="tekst">
+      <p>
+        <strong>ISO 9001.</strong> Kvalitetssystemet vårt er sertifisert etter ISO 9001. Det betyr at vi arbeider
+        systematisk med kvalitet og forbedring i alle oppdrag.
+      </p>
+      <p>
+        <strong>Miljøfyrtårn.</strong> Konik har vært Miljøfyrtårn-sertifisert siden 2023. Hvert år rapporterer vi
+        hvordan vi reduserer miljøbelastningen vår.
+      </p>
+      <p>
+        <strong>Fagsertifiseringer.</strong> Konsulentene våre er sertifisert innen blant annet TOGAF, Prince2, MSP,
+        Scrum og Microsoft-teknologi.
+      </p>
+    </div>
+  </section>
+</Base>

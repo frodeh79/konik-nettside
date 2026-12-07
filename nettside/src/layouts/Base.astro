@@ -18,6 +18,7 @@ const meny = [
   { href: '/tjenester/', tekst: 'Tjenester' },
   { href: '/konsulenter/', tekst: 'Konsulenter' },
   { href: '/nyheter/', tekst: 'Nyheter' },
+  { href: '/om/', tekst: 'Om Konik' },
   { href: '/kontakt/', tekst: 'Kontakt' },
 ];
 const aktiv = (href: string) => Astro.url.pathname.startsWith(href);
@@ -43,7 +44,7 @@ const indekser = process.env.INDEKSER === '1';
   <body>
     <a class="hopp" href="#innhold">Hopp til innholdet</a>
     {!indekser && (
-      <p class="demobaand">Demo av ny nettside · Alle personer og kontaktopplysninger er fiktive</p>
+      <p class="demobaand">Demo av ny nettside · Alle personer og deres kontaktopplysninger er fiktive</p>
     )}
     <div class="band morkt">
       <div class="ramme">
