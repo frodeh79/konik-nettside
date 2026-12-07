@@ -138,3 +138,9 @@ section { padding-top: 6.5rem; }
   margin: 0; padding: .45rem 1rem; text-align: center; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
   background: #c8a96a; color: #0f1a18; font-weight: 500;
 }
+
+/* Kontaktsiden */
+.kontakt-rutenett { list-style: none; padding: 3rem 0 0; margin: 0; display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.kontakt-rutenett li { padding-top: 1.1rem; border-top: 1px solid var(--aksent); }
+.kontakt-rutenett address, .kontakt-rutenett p { font-style: normal; font-size: 1.08rem; line-height: 1.6; margin: 0; }
+.kontakt-rutenett .dempet { margin-top: .6rem; font-size: .92rem; }

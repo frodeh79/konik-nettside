@@ -1,8 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const kontorer = [
+  { by: 'Oslo', linjer: ['Spaces Oslo, 1. etasje', 'Tollbugata 8', '0152 Oslo'] },
+  { by: 'Trondheim', linjer: ['Pirsenteret, 2. etasje', 'Havnegata 9', '7010 Trondheim'] },
+];
 ---
 
-<Base tittel="Kontakt">
+<Base tittel="Kontakt" beskrivelse="Kontakt Konik AS i Oslo og Trondheim.">
   <div class="sidetopp"><span class="etikett">Kontakt</span><h1 class="sidetittel">Ta kontakt</h1>
-    <p>Plassholder: adresser og felles kontaktinformasjon legges inn senere.</p></div>
+    <p>Send oss en e-post, eller ta direkte kontakt med en av <a href="/konsulenter/">konsulentene</a>. Vi svarer så raskt vi kan.</p></div>
+
+  <ul class="kontakt-rutenett">
+    <li>
+      <span class="etikett">E-post</span>
+      <p><a href="mailto:post@konik.no">post@konik.no</a></p>
+    </li>
+    {kontorer.map((k) => (
+      <li>
+        <span class="etikett">{k.by}</span>
+        <address>{k.linjer.map((l) => <>{l}<br /></>)}</address>
+      </li>
+    ))}
+    <li>
+      <span class="etikett">Post og selskap</span>
+      <address>Konik AS<br />Postboks 1247 Torgard<br />7462 Trondheim</address>
+      <p class="dempet">Org.nr. 997 145 828 MVA</p>
+    </li>
+  </ul>
 </Base>
