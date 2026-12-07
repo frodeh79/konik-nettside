@@ -76,12 +76,10 @@ section { padding-top: 6.5rem; }
 .sidetopp p { color: var(--dempet); max-width: 52ch; margin: 1.25rem auto 0; font-size: 1.1rem; }
 
 .tjenesteliste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
-.tjenesteliste li { display: grid; grid-template-columns: 3.5rem 1fr 2rem; gap: .5rem 1.5rem; align-items: baseline; padding: 1.75rem 0; border-top: 1px solid var(--linje); }
-.tjenesteliste .nr { color: var(--aksent); font-size: .75rem; letter-spacing: .12em; }
-.tjenesteliste h3 { margin: 0; font-size: 2.1rem; }
+.tjenesteliste li { padding: 1.75rem 0; border-top: 1px solid var(--linje); }
+.tjenesteliste h3 { margin: 0 0 .5rem; font-size: 2.1rem; }
 .tjenesteliste h3 a { text-decoration: none; }
-.tjenesteliste p { grid-column: 2; margin: 0; color: var(--dempet); }
-.tjenesteliste .pil { grid-column: 3; grid-row: 1; justify-self: end; color: var(--aksent); }
+.tjenesteliste p { margin: 0; color: var(--dempet); max-width: 48ch; }
 
 .rutenett { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); padding: 0; margin: 0; list-style: none; }
 
@@ -112,8 +110,6 @@ section { padding-top: 6.5rem; }
   .helt { padding: 4.5rem 0 4rem; }
   .bevis { justify-content: flex-start; gap: .6rem 1.5rem; }
   .tjenesteliste { grid-template-columns: 1fr; }
-  .tjenesteliste li { grid-template-columns: 2.5rem 1fr; }
-  .tjenesteliste .pil { display: none; }
   section { padding-top: 4.5rem; }
 }
 .nyhetsliste .h3 { margin: .6rem 0 .4rem; font-size: 1.75rem; line-height: 1.1; }

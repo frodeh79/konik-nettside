@@ -43,9 +43,8 @@ const verdier = [
   <section aria-labelledby="verdier">
     <div class="seksjonstopp"><span class="etikett">Verdier</span><h2 id="verdier">Det vi står for</h2></div>
     <ul class="tjenesteliste">
-      {verdier.map((v, i) => (
+      {verdier.map((v) => (
         <li>
-          <span class="nr">{String(i + 1).padStart(2, '0')}</span>
           <h3>{v.navn}</h3>
           <p>{v.tekst}</p>
         </li>

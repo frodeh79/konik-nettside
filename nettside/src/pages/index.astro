@@ -30,12 +30,10 @@ const dato = (d: Date) => d.toLocaleDateString('nb-NO', { day: '2-digit', month:
   <section aria-labelledby="tjenester">
     <div class="seksjonstopp"><span class="etikett">Tjenester</span><h2 id="tjenester">Dette jobber vi med</h2></div>
     <ul class="tjenesteliste">
-      {tjenester.map((t, i) => (
+      {tjenester.map((t) => (
         <li>
-          <span class="nr">{String(i + 1).padStart(2, '0')}</span>
           <h3><a href={`/tjenester/#${t.id}`}>{t.data.tittel}</a></h3>
           <p>{t.data.ingress}</p>
-          <span class="pil" aria-hidden="true">→</span>
         </li>
       ))}
     </ul>
