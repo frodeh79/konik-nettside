@@ -42,6 +42,9 @@ const indekser = process.env.INDEKSER === '1';
   </head>
   <body>
     <a class="hopp" href="#innhold">Hopp til innholdet</a>
+    {!indekser && (
+      <p class="demobaand">Demo av ny nettside · Alle personer og kontaktopplysninger er fiktive</p>
+    )}
     <div class="band morkt">
       <div class="ramme">
         <header class="topp">
