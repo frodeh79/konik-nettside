@@ -113,6 +113,25 @@ jobs:
             exit 1
           fi
 
+      # Innloggingen (functions/_middleware.js) leser DEMO_PASSORD fra Pages-prosjektet. Settes her fra GitHub-hemmeligheten
+      # for både produksjon og forhåndsvisning før publisering, så endret passord gjelder fra neste publisering.
+      # Verdien skrives aldri ut. Mangler hemmeligheten, stenger siden (503) i stedet for å være åpen.
+      - name: Sett demopassord i Cloudflare
+        if: env.HAR_NOKKEL == 'true' && env.HAR_CLOUDFLARE == 'true'
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_KONTO: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEMO_PASSORD: ${{ secrets.DEMO_PASSORD }}
+        run: |
+          if [ -z "$DEMO_PASSORD" ]; then
+            echo "::warning::GitHub-hemmeligheten DEMO_PASSORD mangler. Siden publiseres, men er stengt (503) til passordet er satt."
+            exit 0
+          fi
+          jq -n --arg p "$DEMO_PASSORD" '{deployment_configs: {production: {env_vars: {DEMO_PASSORD: {type: "secret_text", value: $p}}}, preview: {env_vars: {DEMO_PASSORD: {type: "secret_text", value: $p}}}}}' \
+            | curl -sf -o /dev/null -X PATCH -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data @- \
+              "https://api.cloudflare.com/client/v4/accounts/$CF_KONTO/pages/projects/$PAGES_PROSJEKT"
+          echo "Demopassordet er satt i Cloudflare (produksjon og forhåndsvisning)."
+
       - name: Publiser til Cloudflare Pages
         if: env.HAR_NOKKEL == 'true' && env.HAR_CLOUDFLARE == 'true'
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3

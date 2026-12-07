@@ -132,3 +132,9 @@ section { padding-top: 6.5rem; }
 @media (max-width: 45rem) {
   .tjeneste { grid-template-columns: 1fr; }
 }
+
+/* Demo-merking i del 1 (forsvinner når siden bygges med INDEKSER=1) */
+.demobaand {
+  margin: 0; padding: .45rem 1rem; text-align: center; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  background: #c8a96a; color: #0f1a18; font-weight: 500;
+}
