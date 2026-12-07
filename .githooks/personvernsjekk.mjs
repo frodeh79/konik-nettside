@@ -23,7 +23,9 @@ const FORBUDTE_STIER = [
 ];
 const BILDE = /\.(jpe?g|png|webp|avif|heic|heif|tiff?|gif|bmp)$/i;
 const TILLATTE_BILDEMAPPER = [/^nettside\/eksempelinnhold\//, /^nettside\/src\/assets\/grafikk\//];
+// Konik sin felles adresse (ikke en person) er tillatt. Personlige @konik.no-adresser stoppes fortsatt.
 const TILLATTE_EPOSTDOMENER = /@(example\.(com|org|net)|users\.noreply\.github\.com|anthropic\.com)\b|^git@github\.com$/i;
+const TILLATTE_FELLESADRESSER = /^post@konik\.no$/i;
 const EPOST = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 // Norske nr. med +47 eller vanlig skrivemåte «123 45 678» (ikke fiktive «000 00 00x»). Sammenhengende tall
 // (f.eks. cache-tider i _headers) ignoreres for å unngå falske alarmer.
@@ -38,7 +40,7 @@ for (const f of filer) {
   }
   if (BILDE.test(f) || HOPP_OVER_INNHOLD.test(f)) continue;
   const tekst = les(f);
-  for (const m of tekst.match(EPOST) ?? []) if (!TILLATTE_EPOSTDOMENER.test(m)) funn.push(`${f}: e-postadresse (${m.replace(/^[^@]{0,2}[^@]*/, (x) => x.slice(0, 2) + '…')})`);
+  for (const m of tekst.match(EPOST) ?? []) if (!TILLATTE_EPOSTDOMENER.test(m) && !TILLATTE_FELLESADRESSER.test(m)) funn.push(`${f}: e-postadresse (${m.replace(/^[^@]{0,2}[^@]*/, (x) => x.slice(0, 2) + '…')})`);
   for (const m of tekst.match(TELEFON) ?? []) funn.push(`${f}: mulig telefonnummer (${m.trim().slice(0, 6)}…)`);
 }
 
