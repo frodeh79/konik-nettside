@@ -18,6 +18,10 @@ mapper *før* de blir offentlige (aktiveres automatisk av `npm install` i `netts
 `git config core.hooksPath .githooks`). Den samme sjekken kjøres i CI. Loggene i GitHub Actions er offentlige, så
 publiseringen skriver ikke ut filnavn eller innhold, og loggene slettes etter 7 dager.
 
+**Del 1 (demo):** siden publiseres til `konik-nettside-demo.pages.dev` med bare fiktive personer, og søkemotorer bes
+om ikke å indeksere den (`noindex`). I del 2 settes Actions-variabelen `INDEKSER=1`, og `PAGES_PROSJEKT` kan pekes
+til et nytt prosjekt. Workflowen *Rydd gamle publiseringer* sletter gamle versjoner hver natt.
+
 Workflowen *Publiser* henter det private innholdet med en skrivebeskyttet deploy key, kontrollerer bildene
 (ingen metadata, ikke for store), bygger og publiserer til Cloudflare Pages.
 
