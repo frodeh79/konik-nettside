@@ -71,4 +71,16 @@ const nyheter = defineCollection({
     }),
 });
 
-export const collections = { konsulenter, tjenester, nyheter };
+/** Kunder: <innholdsrot>/kunder/<id>.yaml + logo. Logoene er andres varemerker og ligger derfor i det private repoet. */
+const kunder = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: `${innholdsrot}/kunder` }),
+  schema: ({ image }) =>
+    z.object({
+      navn: z.string(),
+      sektor: z.enum(['Helse', 'Transport', 'Energi', 'Andre']),
+      logo: image(),
+      sortering: z.number().default(100),
+    }),
+});
+
+export const collections = { konsulenter, tjenester, nyheter, kunder };
