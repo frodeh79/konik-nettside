@@ -1,0 +1,53 @@
+# Sletter gamle publiseringer i Cloudflare Pages.
+# Hver publisering får en egen, permanent URL. Uten opprydding kunne personopplysninger som er fjernet fra siden
+# (f.eks. en konsulent som har sluttet) fortsatt nås via gamle versjoner.
+# Regler: behold de 5 nyeste produksjonsversjonene (for rask tilbakerulling), slett eldre produksjonsversjoner
+# etter 30 dager og forhåndsvisninger etter 7 dager. Den aktive produksjonsversjonen slettes aldri.
+name: Rydd gamle publiseringer
+
+on:
+  schedule:
+    - cron: '23 2 * * *' # hver natt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rydd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_KONTO: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAGES_PROSJEKT: ${{ vars.PAGES_PROSJEKT || 'konik-nettside-demo' }}
+    steps:
+      - name: Slett gamle publiseringer
+        if: env.CF_TOKEN != ''
+        shell: node {0}
+        run: |
+          const { CF_TOKEN, CF_KONTO, PAGES_PROSJEKT } = process.env;
+          const api = `https://api.cloudflare.com/client/v4/accounts/${CF_KONTO}/pages/projects/${PAGES_PROSJEKT}`;
+          const hent = async (sti, valg = {}) => {
+            const svar = await fetch(api + sti, { ...valg, headers: { Authorization: `Bearer ${CF_TOKEN}` } });
+            const data = await svar.json();
+            if (!data.success) throw new Error(`Cloudflare svarte ${svar.status} på ${valg.method ?? 'GET'} ${sti.split('?')[0]}`);
+            return data;
+          };
+          const prosjekt = (await hent('')).result;
+          const aktiv = prosjekt.canonical_deployment?.id;
+          const alle = [];
+          for (let side = 1; ; side++) {
+            const d = await hent(`/deployments?page=${side}&per_page=25`);
+            alle.push(...d.result);
+            if (d.result.length < 25) break;
+          }
+          const dager = (d) => (Date.now() - new Date(d.created_on)) / 86400000;
+          const prod = alle.filter((d) => d.environment === 'production').sort((a, b) => new Date(b.created_on) - new Date(a.created_on));
+          const behold = new Set([aktiv, ...prod.slice(0, 5).map((d) => d.id)]);
+          const slett = alle.filter((d) => !behold.has(d.id) && dager(d) > (d.environment === 'production' ? 30 : 7));
+          for (const d of slett) await hent(`/deployments/${d.id}?force=true`, { method: 'DELETE' });
+          console.log(`${alle.length} publiseringer funnet, ${slett.length} slettet, ${alle.length - slett.length} beholdt.`);
+      - name: Mangler oppsett?
+        if: env.CF_TOKEN == ''
+        run: echo "::notice::CLOUDFLARE_API_TOKEN mangler. Ingenting å rydde."

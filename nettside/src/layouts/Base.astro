@@ -21,6 +21,8 @@ const meny = [
   { href: '/kontakt/', tekst: 'Kontakt' },
 ];
 const aktiv = (href: string) => Astro.url.pathname.startsWith(href);
+// Del 1 er en demo med fiktive personer og skal ikke indekseres. Del 2 bygger med INDEKSER=1.
+const indekser = process.env.INDEKSER === '1';
 ---
 
 <!doctype html>
@@ -33,6 +35,7 @@ const aktiv = (href: string) => Astro.url.pathname.startsWith(href);
     <link rel="canonical" href={kanonisk} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0f1a18" />
+    {!indekser && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={fullTittel} />
     <meta property="og:description" content={beskrivelse} />
     <meta property="og:locale" content="nb_NO" />
