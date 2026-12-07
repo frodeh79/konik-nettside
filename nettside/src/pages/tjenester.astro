@@ -10,12 +10,11 @@ const innhold = await Promise.all(tjenester.map(async (t) => ({ t, Innhold: (awa
 
 <Base tittel="Tjenester" beskrivelse="Rådgivning, prosjektledelse, arkitektur, sikkerhet og integrasjon.">
   <div class="sidetopp"><span class="etikett">Tjenester</span><h1 class="sidetittel">Dette jobber vi med</h1></div>
-  {innhold.map(({ t, Innhold }, i) => {
+  {innhold.map(({ t, Innhold }) => {
     const kontakter = konsulenter.filter((k) => k.data.fagomrader.includes(t.id as never));
     return (
       <section id={t.id} class="tjeneste" aria-labelledby={`${t.id}-tittel`}>
         <div>
-          <span class="etikett">{String(i + 1).padStart(2, '0')}</span>
           <h2 id={`${t.id}-tittel`}>{t.data.tittel}</h2>
           <p class="ingress">{t.data.ingress}</p>
           <Innhold />
