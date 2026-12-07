@@ -27,6 +27,15 @@ const dato = (d: Date) => d.toLocaleDateString('nb-NO', { day: '2-digit', month:
     </ul>
   </Fragment>
 
+  {konsulenter.length > 0 && (
+    <section aria-labelledby="folkene">
+      <div class="seksjonstopp"><span class="etikett">Konsulenter</span><h2 id="folkene">Folkene</h2></div>
+      <ul class="rutenett">
+        {konsulenter.map((k) => <li><Konsulentkort konsulent={k} variant="kort" /></li>)}
+      </ul>
+    </section>
+  )}
+
   <section aria-labelledby="tjenester">
     <div class="seksjonstopp"><span class="etikett">Tjenester</span><h2 id="tjenester">Dette jobber vi med</h2></div>
     <ul class="tjenesteliste">
@@ -40,15 +49,6 @@ const dato = (d: Date) => d.toLocaleDateString('nb-NO', { day: '2-digit', month:
   </section>
 
   <Kundeliste tittel="Et utvalg kunder" />
-
-  {konsulenter.length > 0 && (
-    <section aria-labelledby="folkene">
-      <div class="seksjonstopp"><span class="etikett">Konsulenter</span><h2 id="folkene">Folkene</h2></div>
-      <ul class="rutenett">
-        {konsulenter.map((k) => <li><Konsulentkort konsulent={k} variant="kort" /></li>)}
-      </ul>
-    </section>
-  )}
 
   <section aria-labelledby="nyheter">
     <div class="seksjonstopp"><span class="etikett">Aktuelt</span><h2 id="nyheter">Nyheter</h2></div>

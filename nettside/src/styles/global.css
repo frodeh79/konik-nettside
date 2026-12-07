@@ -83,7 +83,7 @@ section { padding-top: 6.5rem; }
 
 .rutenett { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); padding: 0; margin: 0; list-style: none; }
 
-.person img { aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1); border: 1px solid var(--linje); background: #e6e1d6; }
+.person img { aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--linje); background: #e6e1d6; }
 .person h3 { margin: 1rem 0 .15rem; font-size: 1.5rem; }
 .person p { margin: 0; color: var(--dempet); font-size: .92rem; }
 .person .kontakt { margin-top: .6rem; font-size: .92rem; }
@@ -122,7 +122,7 @@ section { padding-top: 6.5rem; }
 .tjeneste p { color: var(--dempet); max-width: 60ch; }
 .tjeneste aside .etikett { margin-bottom: 1rem; }
 .kontaktperson { display: grid; grid-template-columns: 5rem 1fr; gap: 1.25rem; align-items: start; padding-bottom: 1.25rem; }
-.kontaktperson img { aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1); border: 1px solid var(--linje); }
+.kontaktperson img { aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--linje); }
 .kontaktperson h4 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; margin: 0 0 .2rem; }
 .kontaktperson p { margin: 0 0 .4rem; font-size: .92rem; color: var(--dempet); }
 @media (max-width: 45rem) {
