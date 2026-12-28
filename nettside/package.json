@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.1",
-    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/playfair-display": "^6.0.0",
     "astro": "^7.4.14"
   },
   "devDependencies": {
